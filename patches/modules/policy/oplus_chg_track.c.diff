@@ -1,0 +1,114 @@
+--- a/modules/policy/oplus_chg_track.c
++++ b/modules/policy/oplus_chg_track.c
+@@ -37,0 +38 @@
++#undef pr_fmt
+@@ -1082 +1083 @@
+-			strncpy(track_chip->voocphy_name,
++			strscpy_pad(track_chip->voocphy_name,
+@@ -1090 +1091 @@
+-		strncpy(track_chip->voocphy_name, voocphy_info_table[0].name,
++		strscpy_pad(track_chip->voocphy_name, voocphy_info_table[0].name,
+@@ -1104 +1105 @@
+-			strncpy(track_status->power_info.wired_info.adapter_type,
++			strscpy_pad(track_status->power_info.wired_info.adapter_type,
+@@ -1125 +1126 @@
+-			strncpy(track_status->power_info.wired_info.adapter_type,
++			strscpy_pad(track_status->power_info.wired_info.adapter_type,
+@@ -1146 +1147 @@
+-			strncpy(track_status->power_info.wired_info.adapter_type,
++			strscpy_pad(track_status->power_info.wired_info.adapter_type,
+@@ -1184 +1185 @@
+-			strncpy(track_status->power_info.wls_info.adapter_type,
++			strscpy_pad(track_status->power_info.wls_info.adapter_type,
+@@ -1205 +1206 @@
+-			strncpy(track_status->power_info.wls_info.dock_type,
++			strscpy_pad(track_status->power_info.wls_info.dock_type,
+@@ -1224 +1225 @@
+-			strncpy(track_status->batt_full_reason,
++			strscpy_pad(track_status->batt_full_reason,
+@@ -1246 +1247 @@
+-			strncpy(err_reason, mos_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, mos_err_reason_table[i].err_name, len);
+@@ -1253 +1254 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1269 +1270 @@
+-			strncpy(err_reason, i2c_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, i2c_err_reason_table[i].err_name, len);
+@@ -1276 +1277 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1292 +1293 @@
+-			strncpy(err_reason, wls_trx_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, wls_trx_err_reason_table[i].err_name, len);
+@@ -1299 +1300 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1315 +1316 @@
+-			strncpy(err_reason, gpio_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, gpio_err_reason_table[i].err_name, len);
+@@ -1322 +1323 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1338 +1339 @@
+-			strncpy(err_reason, pmic_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, pmic_err_reason_table[i].err_name, len);
+@@ -1345 +1346 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1361 +1362 @@
+-			strncpy(err_reason, cp_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, cp_err_reason_table[i].err_name, len);
+@@ -1368 +1369 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1384 +1385 @@
+-			strncpy(err_reason, gague_err_reason_table[i].err_name, len);
++			strscpy_pad(err_reason, gague_err_reason_table[i].err_name, len);
+@@ -1391 +1392 @@
+-		strncpy(err_reason, "unknow_err", len);
++		strscpy_pad(err_reason, "unknow_err", len);
+@@ -1552 +1553 @@
+-			pr_err("This event(=%d) does not support anonymous "
++			pr_err("This event(=%lu) does not support anonymous "
+@@ -1565 +1566 @@
+-			pr_err("This event(=%d) does not support anonymous "
++			pr_err("This event(=%lu) does not support anonymous "
+@@ -2410 +2411 @@
+-			strncpy(type_reason_tag,
++			strscpy_pad(type_reason_tag,
+@@ -2425 +2426 @@
+-			strncpy(flag_reason_tag,
++			strscpy_pad(flag_reason_tag,
+@@ -2540 +2541 @@
+-	strncpy(chip->trigger_data.crux_info, data.crux_info,
++	strscpy_pad(chip->trigger_data.crux_info, data.crux_info,
+@@ -2653 +2654 @@
+-		pr_err("len is invalid, len[%d], standard[%d]\n", len, sizeof(adsp_track_trigger));
++		pr_err("len is invalid, len[%d], standard[%zu]\n", len, sizeof(adsp_track_trigger));
+@@ -3545 +3546 @@
+-			strncpy(track_status->fastchg_break_info.name,
++			strscpy_pad(track_status->fastchg_break_info.name,
+@@ -3563 +3564 @@
+-			strncpy(track_status->fastchg_break_info.name,
++			strscpy_pad(track_status->fastchg_break_info.name,
+@@ -3581 +3582 @@
+-			strncpy(track_status->fastchg_break_info.name,
++			strscpy_pad(track_status->fastchg_break_info.name,
+@@ -3759 +3760 @@
+-		pr_info("detal_t:%d, wls_attach_time = %d\n",
++		pr_info("detal_t:%llu, wls_attach_time = %llu\n",
+@@ -3773 +3774 @@
+-		pr_info("wls_detach_time = %d\n",
++		pr_info("wls_detach_time = %llu\n",
+@@ -3866 +3867 @@
+-		pr_info("detal_t:%d, chg_attach_time = %d, "
++		pr_info("detal_t:%llu, chg_attach_time = %llu, "
+@@ -3982 +3983 @@
+-		pr_info("chg_detach_time = %d, mmi_chg=%d, wired_online=%d\n",
++		pr_info("chg_detach_time = %llu, mmi_chg=%d, wired_online=%d\n",
+@@ -5369 +5370 @@
+-static int oplus_chg_track_driver_remove(struct platform_device *pdev)
++static void oplus_chg_track_driver_remove(struct platform_device *pdev)
+@@ -5384 +5384,0 @@
+-	return 0;

@@ -1,0 +1,8 @@
+--- a/modules/policy/oplus_pps_ops_manager.c
++++ b/modules/policy/oplus_pps_ops_manager.c
+@@ -75 +75 @@
+-	strncpy(pps_ops_name, (rc ? "mcu-op10" : pps_ops_name_dt), PPS_OPS_DESC_NAME_MAX_LENTH);
++	strscpy_pad(pps_ops_name, (rc ? "mcu-op10" : pps_ops_name_dt), PPS_OPS_DESC_NAME_MAX_LENTH);
+@@ -94 +94 @@
+-			strncpy(oplus_pps_ops_desc_new->name, name, PPS_OPS_DESC_NAME_MAX_LENTH);
++			strscpy_pad(oplus_pps_ops_desc_new->name, name, PPS_OPS_DESC_NAME_MAX_LENTH);

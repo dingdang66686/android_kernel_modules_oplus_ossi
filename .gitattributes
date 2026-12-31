@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep the board and kbase source bytes identical to the validated kernel tree.
+modules/** -text
+midgard/** -text

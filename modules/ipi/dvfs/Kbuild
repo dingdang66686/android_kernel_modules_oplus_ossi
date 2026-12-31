@@ -1,0 +1,6 @@
+obj-m += ossi-scp.o
+ossi-scp-y := rv/scp_awake.o rv/scp_dvfs.o rv/scp_excep.o rv/scp_feature_table.o rv/scp_helper.o rv/scp_hwvoter_dbg.o rv/scp_irq.o rv/scp_l1c.o rv/scp_logger.o rv/scp_scpctl.o rv/scp_wrapper_ipi.o
+ccflags-y += -I$(src)/include -I$(src)/rv -I$(OSSI_MODULES)/ipi/include
+ccflags-y += -DCONFIG_MTK_TINYSYS_SCP_RV_SUPPORT=1 -DCONFIG_MTK_TINYSYS_SCP_SUPPORT=1 -DCONFIG_MTK_TINYSYS_SCP_LOGGER_SUPPORT=1
+ccflags-y += -DCONFIG_MACH_MT6893=1 -DCONFIG_CUSTOM_KERNEL_SENSORHUB=1 -DCONFIG_NANOHUB=1 -DCONFIG_NANOHUB_MTK_IPI=1
+KBUILD_EXTRA_SYMBOLS += $(OSSI_MODULES)/ipi/Module.symvers

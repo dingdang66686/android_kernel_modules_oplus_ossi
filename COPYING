@@ -1,0 +1,4 @@
+The drivers in this repository have multiple upstream authors and licenses.
+Consult each file and NOTICE.md for the applicable terms. License texts and
+the Linux syscall exception are in LICENSES/. No single repository-wide
+license replaces the original grants.

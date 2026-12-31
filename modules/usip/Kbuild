@@ -1,0 +1,3 @@
+obj-m := mtk-usip.o
+ccflags-y := -I$(OSSI_ROOT)/kernel_mtk6893/drivers/misc/mediatek/include/mt-plat -DCONFIG_MTK_ECCCI_DRIVER=1
+KBUILD_EXTRA_SYMBOLS := $(OSSI_MODULES)/md/Module.symvers

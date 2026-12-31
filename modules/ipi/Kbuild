@@ -1,0 +1,3 @@
+obj-m := ossi-scp-ipi.o
+ossi-scp-ipi-y := mtk-mbox.o mtk_tinysys_ipi.o mtk_rpmsg_mbox.o
+ccflags-y += -I$(src)/include

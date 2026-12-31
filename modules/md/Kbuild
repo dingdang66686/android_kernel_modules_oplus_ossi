@@ -1,0 +1,28 @@
+obj-m := ossi-md.o
+mtk := $(OSSI_ROOT)/kernel_mtk6893/drivers/misc/mediatek
+tmp := $(OSSI_MODULES)
+md_objs := init.o mt6577_auxadc.o $(addprefix ccci_util/,ccci_util_lib_fo.o ccci_util_lib_load_img.o ccci_util_lib_sys.o ccci_private_log.o ccci_util_lib_time.o ccci_util_lib_main.o ccci_util_ld_md_errno.o ccci_util_broadcast.o ccci_util_pin_broadcast.o ccci_util_sib.o ccci_util_md_rat.o)
+md_objs += $(addprefix eccci/,ccci_core.o ccci_bm.o ccci_modem.o ccci_rtc.o modem_sys1.o ccci_md_clk.o ccci_auxadc.o udc/udc.o)
+md_objs += $(addprefix eccci/port/,port_cfg.o port_char.o port_ctlmsg.o port_udc.o port_misc.o port_ipc.o port_net.o port_poller.o port_proxy.o port_rpc.o port_smem.o port_sysmsg.o ccci_swtp.o)
+md_objs += $(addprefix eccci/fsm/,ccci_fsm.o ccci_fsm_ioctl.o ccci_fsm_monitor.o ccci_fsm_poller.o ccci_fsm_scp.o ccci_fsm_ee.o ccci_fsm_sys.o mdee_dumper_v1.o mdee_dumper_v2.o mdee_dumper_v3.o mdee_dumper_v5.o)
+ccflags-y += $(addprefix -I$(src)/,ccci_util eccci eccci/inc eccci/mt6885 eccci/hif eccci/port eccci/fsm eccci/udc eccci/udc/udc_lib_inc ccmni)
+ccflags-y += $(addprefix -I$(mtk)/,include include/mt-plat/mt6885/include conn_md/include memory-amms base/power/include base/power/mt6885 base/power/clkbuf_v1 masp/asfv2/asf_export_inc)
+ccflags-y += -I$(tmp)/scp/include -I$(tmp)/scp/rv -I$(tmp)/ipi/include
+ccflags-y += -DCONFIG_MACH_MT6893=1 -DCONFIG_MTK_PLATFORM='"mt6893"' -DCONFIG_MTK_MD1_SUPPORT=25 -DCONFIG_MTK_MD3_SUPPORT=0 -DCONFIG_MTK_CCCI_DEVICES=1 -DCONFIG_MTK_ECCCI_DRIVER=1 -DCONFIG_MTK_NET_CCMNI=1 -DCONFIG_MTK_ECCCI_C2K=1 -DCONFIG_MTK_ECCCI_CLDMA=1
+ccflags-y += -DCONFIG_MTK_TINYSYS_SCP_SUPPORT=1 -DCONFIG_MTK_TINYSYS_SCP_RV_SUPPORT=1 -DENABLE_MD_IMG_SECURITY_FEATURE -DCONFIG_MEDIATEK_MT6577_AUXADC=1
+ccflags-y += -Wno-missing-prototypes -Wno-declaration-after-statement
+-include $(src)/eccci/mt6885/objects.mk
+-include $(src)/eccci/hif/objects.mk
+ossi-md-y := $(md_objs)
+ccflags-y += -I$(mtk)/include/mt-plat -I$(mtk)/include/mt-plat/mt6885/include/mach
+ccflags-y += -idirafter $(mtk)/../../../include -DCONFIG_MTK_AMMS=1
+ccflags-y += -include $(src)/compat.h
+KBUILD_EXTRA_SYMBOLS += $(abspath $(tmp)/scp/Module.symvers) $(abspath $(tmp)/ipi/Module.symvers)
+
+# Enable only the 4.19 modem's DBM handshake, not system PBM limit writers.
+CFLAGS_eccci/modem_sys1.o += -DCONFIG_MTK_PBM=1
+CFLAGS_mdpm.o += -DCONFIG_MTK_PBM=1 -I$(mtk)/base/power/include/mdpm_v2 -I$(mtk)/base/power/include/mdpm_v2/mt6893
+ossi-md-y += mdpm.o
+
+# The charger also needs board ADC channels when no modem is started.
+obj-m += ossi-recovery-auxadc.o

@@ -1,0 +1,56 @@
+--- a/midgard/csf/mali_kbase_csf_db_validation.c
++++ b/midgard/csf/mali_kbase_csf_db_validation.c
+@@ -5,0 +6 @@
++#include "mali_kbase_csf_fw_io.h"
+@@ -11 +12 @@
+-	struct kbase_csf_global_iface *global_iface;
++	struct kbase_csf_fw_io *fw_io;
+@@ -27 +28 @@
+-		kbase_csf_firmware_global_input(dbvld_ctx.global_iface, RING_QUEUE_GLB_INPUT(begin + i), 0);
++		kbase_csf_fw_io_global_write(dbvld_ctx.fw_io, RING_QUEUE_GLB_INPUT(begin + i), 0);
+@@ -46 +47 @@
+-	kbase_csf_firmware_global_input(dbvld_ctx.global_iface, RING_QUEUE_GLB_INPUT(dbvld_ctx.ring_queue_ptr), event);
++	kbase_csf_fw_io_global_write(dbvld_ctx.fw_io, RING_QUEUE_GLB_INPUT(dbvld_ctx.ring_queue_ptr), event);
+@@ -68 +69 @@
+-	dbvld_ctx.global_iface = &kbdev->csf.global_iface;
++	dbvld_ctx.fw_io = &kbdev->csf.fw_io;
+@@ -73 +74 @@
+-	if (dbvld_ctx.global_iface) {
++	if (dbvld_ctx.fw_io) {
+@@ -87 +88 @@
+-	if (dbvld_ctx.global_iface) {
++	if (dbvld_ctx.fw_io) {
+@@ -162,2 +163 @@
+-	struct kbase_csf_global_iface *global_iface =
+-				&kbdev->csf.global_iface;
++	struct kbase_csf_fw_io *fw_io = &kbdev->csf.fw_io;
+@@ -169,2 +169,2 @@
+-	if ((kbase_csf_firmware_global_output(global_iface, DBVALID_ACK) & req_mask) ==
+-		(kbase_csf_firmware_global_input_read(global_iface, DBVALID_REQ) & req_mask))
++	if ((kbase_csf_fw_io_global_read(fw_io, DBVALID_ACK) & req_mask) ==
++		(kbase_csf_fw_io_global_input_read(fw_io, DBVALID_REQ) & req_mask))
+@@ -186 +186 @@
+-	dbvalid_req = kbase_csf_firmware_global_output(dbvld_ctx.global_iface, DBVALID_ACK);
++	dbvalid_req = kbase_csf_fw_io_global_read(dbvld_ctx.fw_io, DBVALID_ACK);
+@@ -188 +188 @@
+-	kbase_csf_firmware_global_input_mask(dbvld_ctx.global_iface, DBVALID_REQ, dbvalid_req,
++	kbase_csf_fw_io_global_write_mask(dbvld_ctx.fw_io, DBVALID_REQ, dbvalid_req,
+@@ -193 +193 @@
+-	glb_req = kbase_csf_firmware_global_output(dbvld_ctx.global_iface, GLB_ACK);
++	glb_req = kbase_csf_fw_io_global_read(dbvld_ctx.fw_io, GLB_ACK);
+@@ -195 +195 @@
+-	kbase_csf_firmware_global_input_mask(dbvld_ctx.global_iface, GLB_REQ, glb_req,
++	kbase_csf_fw_io_global_write_mask(dbvld_ctx.fw_io, GLB_REQ, glb_req,
+@@ -223 +223 @@
+-	if (dbvld_ctx.global_iface) {
++	if (dbvld_ctx.fw_io) {
+@@ -227 +227 @@
+-			dbvld_ctx.result_buffer[i] += kbase_csf_firmware_global_output(dbvld_ctx.global_iface, DBVALID_IFACE_IO_PAGE_RESULT + (i << 2));
++			dbvld_ctx.result_buffer[i] += kbase_csf_fw_io_global_read(dbvld_ctx.fw_io, DBVALID_IFACE_IO_PAGE_RESULT + (i << 2));
+@@ -297 +297 @@
+-	bool gpu_is_on = kbdev->pm.backend.gpu_powered;
++	bool gpu_is_on = kbase_io_is_gpu_powered(kbdev);
+@@ -405 +405 @@
+-#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
++#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
+\ No newline at end of file

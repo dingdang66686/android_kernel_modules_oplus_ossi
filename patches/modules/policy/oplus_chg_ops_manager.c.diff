@@ -1,0 +1,8 @@
+--- a/modules/policy/oplus_chg_ops_manager.c
++++ b/modules/policy/oplus_chg_ops_manager.c
+@@ -68 +68 @@
+-	strncpy(chg_ops_name, (rc ? "plat-pmic" : chg_ops_name_dt), CHG_OPS_DESC_NAME_MAX_LENTH);
++	strscpy_pad(chg_ops_name, (rc ? "plat-pmic" : chg_ops_name_dt), CHG_OPS_DESC_NAME_MAX_LENTH);
+@@ -87 +87 @@
+-			strncpy(oplus_chg_ops_desc_new->name, name, CHG_OPS_DESC_NAME_MAX_LENTH);
++			strscpy_pad(oplus_chg_ops_desc_new->name, name, CHG_OPS_DESC_NAME_MAX_LENTH);

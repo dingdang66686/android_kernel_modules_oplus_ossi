@@ -1,0 +1,2 @@
+ossi_charger_objects := charger_class.o mt6360_pmu_chg.o mt6360-bc11.o
+ossi_charger_flags := -I$(OSSI_ROOT)/kernel_mtk6893/drivers/misc/mediatek/include -I$(OSSI_MODULES)/policy -DOPLUS_FEATURE_CHG_BASIC -DCONFIG_MACH_MT6893 -DCONFIG_TCPC_CLASS -DCONFIG_MT6360_PMU_CHARGER_TYPE_DETECT -DCONFIG_OPLUS_HVDCP_SUPPORT -Wno-unused-function -Wno-unused-const-variable -Wno-missing-prototypes

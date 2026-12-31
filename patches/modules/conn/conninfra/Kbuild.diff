@@ -1,0 +1,4 @@
+--- a/modules/conn/conninfra/Kbuild
++++ b/modules/conn/conninfra/Kbuild
+@@ -606,0 +607 @@
++ccflags-y += -I$(OSSI_ROOT)/kernel_mtk6893/drivers/misc/mediatek/include/mt-plat
